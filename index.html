@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>공고 열기</title>
+<style>body{font-family:sans-serif;color:#000;margin:24px;word-break:break-all}</style>
+</head>
+<body>
+<p id="msg">공고 여는 중</p>
+<script>
+// ?u= 에 담긴 공고 주소로 넘김. http, https 주소만 허용.
+(function () {
+  var msg = document.getElementById('msg');
+  var raw = new URLSearchParams(location.search).get('u');
+  var target = null;
+  try {
+    var parsed = new URL(raw);
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') target = parsed.href;
+  } catch (e) {}
+  if (!target) { msg.textContent = '열 수 있는 공고 주소가 없음'; return; }
+  var a = document.createElement('a');
+  a.href = target; a.rel = 'noreferrer'; a.textContent = target;
+  msg.textContent = '';
+  msg.appendChild(a);
+  location.replace(target);
+})();
+</script>
+</body>
+</html>
